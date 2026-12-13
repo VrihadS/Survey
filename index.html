@@ -576,6 +576,7 @@ function toCsv(rows){
     lines.push([r.rid,r.submittedAt,r.status,r.durationSec].concat(cols.map(function(c){return an[c];})).map(csvCell).join(','));});
   return '﻿'+lines.join('\r\n');
 }
+var adminToken=null;
 function toRow(r){return {rid:r.rid,status:r.status,submittedAt:r.submitted_at,durationSec:r.duration_sec,answers:r.answers};}
 function adminLogin(msg){
   var card=document.getElementById('card'); card.innerHTML='';
@@ -594,6 +595,11 @@ function adminLogin(msg){
     h('button',{type:'button',class:'btn-s',text:'Back to survey',onclick:function(){location.hash='';showScreen(0);}})),err);
 }
 async function fetchAll(){
+  if(adminToken){
+    var t=await client().rpc('get_responses',{p_token:adminToken});
+    if(t.error)throw new Error(t.error.message==='invalid link'?'This admin link is not valid.':t.error.message);
+    return t.data.map(toRow);
+  }
   var rows=[], from=0, step=1000;
   for(;;){
     var r=await client().from('responses').select('*').order('submitted_at',{ascending:true}).range(from,from+step-1);
@@ -604,7 +610,7 @@ async function fetchAll(){
 }
 async function openAdmin(){
   var card=document.getElementById('card'); card.innerHTML='';
-  try{
+  if(!adminToken)try{
     var sess=await client().auth.getSession();
     if(!sess.data.session)return adminLogin();
   }catch(e){return adminLogin('Backend is not configured.');}
@@ -621,13 +627,13 @@ async function openAdmin(){
         h('button',{type:'button',class:'btn-p',text:'Download CSV',onclick:function(){dl(rows);}}),
         h('button',{type:'button',class:'btn-s',text:'Copy CSV',onclick:function(e){copy(rows,e.target);}}),
         h('button',{type:'button',class:'btn-s',text:'Refresh',onclick:openAdmin}),
-        h('button',{type:'button',class:'btn-s',text:'Sign out',onclick:async function(){await client().auth.signOut();adminLogin();}}),
+        adminToken?null:h('button',{type:'button',class:'btn-s',text:'Sign out',onclick:async function(){await client().auth.signOut();adminLogin();}}),
         h('button',{type:'button',class:'btn-s',text:'Back to survey',onclick:function(){location.hash='';showScreen(0);}})),
       h('p',{class:'note',id:'admNote',text:'Scale answers are raw 1-7 values. Reverse-coded items (C4 item 3, G1 item 2, I2 item 3) are not recoded in the export.'}));
   }catch(e){
     var m=document.getElementById('admMsg');
     m.textContent='Could not load responses: '+(e&&e.message||'error');
-    m.after(h('div',{class:'btnrow'},h('button',{type:'button',class:'btn-s',text:'Sign in again',onclick:async function(){await client().auth.signOut();adminLogin();}})));
+    if(!adminToken)m.after(h('div',{class:'btnrow'},h('button',{type:'button',class:'btn-s',text:'Sign in again',onclick:async function(){await client().auth.signOut();adminLogin();}})));
   }
 }
 function stat(v,l){return h('div',{class:'stat'},h('b',{text:String(v)}),h('small',{text:l}));}
@@ -642,7 +648,7 @@ async function copy(rows,btn){
   try{await navigator.clipboard.writeText(toCsv(rows));btn.textContent='Copied';}catch(e){btn.textContent='Copy failed';}
 }
 function initAdmin(){
-  function route(){if(location.hash==='#admin')openAdmin();}
+  function route(){var m=/^#admin(?:=(.+))?$/.exec(location.hash); if(m){adminToken=m[1]||null;openAdmin();}}
   window.addEventListener('hashchange',route); route();
 }
 
