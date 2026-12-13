@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial lives of young professionals</title>
+<meta name="description" content="A multi-step research questionnaire about how students and early-career professionals in India manage money, save, invest and set goals.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* layout idea: one centred column, one survey section per screen, quiet research-instrument look */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#18222d; --muted:#5a6675; --line:#d9dfe6;
+  --accent:#0b6b73; --accent-ink:#ffffff; --accent-soft:#e1f0f1; --err:#b42318; --err-soft:#fdecea;
+  --display:'Source Serif 4',Georgia,serif; --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10161c; --surface:#18212a; --ink:#e7ecf1; --muted:#9aa7b5; --line:#2c3947;
+  --accent:#4fb8c0; --accent-ink:#06262a; --accent-soft:#17343a; --err:#ff8a7d; --err-soft:#3a1f1c; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#10161c; --surface:#18212a; --ink:#e7ecf1; --muted:#9aa7b5; --line:#2c3947;
+  --accent:#4fb8c0; --accent-ink:#06262a; --accent-soft:#17343a; --err:#ff8a7d; --err-soft:#3a1f1c; color-scheme:dark;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.prog{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.prog>i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.progtxt{font-size:13px;color:var(--muted);margin-bottom:18px;font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px 22px}
+@media(max-width:480px){.card{padding:18px 14px}}
+h1,h2{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:30px;line-height:1.2}
+h2{font-size:24px;line-height:1.25;margin-bottom:4px}
+.sub{color:var(--muted);margin:4px 0 22px}
+.q{padding:20px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0;padding-top:4px}
+.q[hidden]{display:none}
+.qh{display:flex;gap:10px;align-items:baseline;font-weight:600;font-size:16px;margin:0 0 4px}
+.qid{font:500 12px/1 var(--body);color:var(--accent);background:var(--accent-soft);padding:4px 6px;border-radius:5px;flex:none;font-variant-numeric:tabular-nums}
+.help{color:var(--muted);font-size:14px;margin:0 0 12px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;background:var(--surface);line-height:1.35}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin:3px 0 0;accent-color:var(--accent);flex:none;width:16px;height:16px}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt.off{opacity:.45;cursor:not-allowed}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.other{margin-top:8px}
+.numrow{display:flex;align-items:center;gap:8px;max-width:180px}
+.numrow span{color:var(--muted)}
+.srow{padding:12px 0;border-top:1px dashed var(--line)}
+.srow:first-of-type{border-top:0}
+.stmt{margin-bottom:8px}
+.pts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pt{position:relative;flex:1 1 0;min-width:36px;max-width:60px}
+.pt.na{flex:0 0 auto;max-width:none;min-width:52px;margin-left:6px}
+.pt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pt span{display:block;text-align:center;border:1px solid var(--line);border-radius:8px;padding:9px 0;font-variant-numeric:tabular-nums;background:var(--surface);font-size:15px}
+.pt.na span{padding:9px 10px;font-size:13px}
+.pt:hover span{border-color:var(--accent)}
+.pt input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.pt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-bottom:4px}
+.ends span:last-child{text-align:right}
+.alloc{display:grid;gap:8px}
+.arow{display:grid;grid-template-columns:1fr 110px;gap:12px;align-items:center}
+.arow .numrow{max-width:none}
+.total{display:flex;justify-content:space-between;margin-top:6px;padding:10px 12px;border-radius:8px;background:var(--accent-soft);font-weight:600;font-variant-numeric:tabular-nums}
+.total.bad{background:var(--err-soft);color:var(--err)}
+.stim{border-left:4px solid var(--accent);background:var(--accent-soft);padding:16px 18px;border-radius:0 8px 8px 0;font-family:var(--display);font-size:20px;line-height:1.4}
+.msgq{margin:12px 0 4px;padding:12px 14px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;font-family:var(--display);font-size:17px;line-height:1.4}
+.msgq b{display:block;font:600 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.three{display:grid;gap:10px}
+.three label{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center;font-weight:600;color:var(--muted)}
+.brandgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.err{display:none;color:var(--err);font-size:14px;margin-top:8px;font-weight:500}
+.q.bad .err{display:block}
+.q.bad .opt,.q.bad .pt span,.q.bad input[type=text],.q.bad input[type=number],.q.bad select{border-color:var(--err)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+button{font:inherit;font-weight:600;border-radius:8px;padding:11px 20px;border:1px solid var(--accent);cursor:pointer}
+.btn-p{background:var(--accent);color:var(--accent-ink)}
+.btn-s{background:transparent;color:var(--accent)}
+button[disabled]{opacity:.5;cursor:default}
+.note{font-size:14px;color:var(--muted)}
+.banner{background:var(--err-soft);color:var(--err);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-weight:500}
+.end{text-align:center;padding:36px 8px}
+.end h2{margin-bottom:8px}
+.adminbtn{font-size:13px;padding:6px 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:12px}
+.stat b{display:block;font-size:24px;font-family:var(--display);font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Academic research study</span>
+  </header>
+  <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progbar"><i id="progfill"></i></div>
+  <div class="progtxt" id="progtxt"></div>
+  <main class="card" id="card"></main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+(function(){
+'use strict';
+/* ---------- helpers ---------- */
+function h(tag,attrs){
+  var e=document.createElement(tag), k, kids=Array.prototype.slice.call(arguments,2);
+  attrs=attrs||{};
+  for(k in attrs){var v=attrs[k];
+    if(k==='class')e.className=v; else if(k==='text')e.textContent=v;
+    else if(k.indexOf('on')===0)e.addEventListener(k.slice(2),v);
+    else if(v===true)e.setAttribute(k,''); else if(v!==false&&v!=null)e.setAttribute(k,v);}
+  (function add(list){list.forEach(function(c){ if(c==null||c===false)return; if(Array.isArray(c))return add(c); e.append(c.nodeType?c:document.createTextNode(c));});})(kids);
+  return e;
+}
+function shuffle(arr){arr=arr.slice();for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}return arr;}
+function uid(){var s='';var c='abcdefghijklmnopqrstuvwxyz0123456789';for(var i=0;i<20;i++)s+=c[Math.floor(Math.random()*c.length)];return 'r'+Date.now().toString(36)+s;}
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+
+/* ---------- survey content ---------- */
+var ENDS7=['Never','Very often'], AGREE=['Strongly disagree','Strongly agree'];
+function isWorking(a){return (a.A2||'').indexOf('Working')===0;}
+function isStudent(a){return !!a.A2 && !isWorking(a) && a.A2!=='Other';}
+function timeWord(a,now,fut,both){return isWorking(a)?now:(isStudent(a)?fut:both);}
+
+var Q={};
+Q.S0={id:'S0',type:'single',text:'Do you consent to participate in this research?',opts:['Yes, I consent and wish to continue','No, I do not consent'],term:{'No, I do not consent':'screenout_consent'}};
+Q.A1={id:'A1',type:'single',text:'What is your age?',opts:['Under 18','18-20','21-23','24-26','27-29','30 or above'],term:{'Under 18':'screenout_age','30 or above':'screenout_age'}};
+Q.A2={id:'A2',type:'single',text:'Which best describes your current stage?',other:'Other',opts:[
+ 'Final-year undergraduate / integrated-program student - placement offer secured',
+ 'Final-year undergraduate / integrated-program student - yet to be placed',
+ 'Final-year MBA / PGDM / other postgraduate student - placement offer secured',
+ 'Final-year MBA / PGDM / other postgraduate student - yet to be placed',
+ 'Working professional - less than 1 year of experience',
+ 'Working professional - 1-3 years of experience',
+ 'Working professional - 3-5 years of experience','Other']};
+Q.A3={id:'A3',type:'single',text:'What type of institution are you currently attending or did you most recently attend?',other:'Other',opts:['IIT / other leading technology institution','IIM / leading B-school','Other']};
+Q.A5={id:'A5',type:'single',text:'Have you pursued an MBA / PGDM?',opts:['Currently pursuing','Completed','No']};
+Q.A5a={id:'A5a',type:'single',text:'What is your primary MBA / PGDM specialization?',show:function(a){return a.A5==='Currently pursuing'||a.A5==='Completed';},deps:['A5'],opts:['Finance','Marketing','Marketing/Sales','Operations / Supply Chain','Human Resources','Business Analytics / IT / Technology Management','Strategy / Consulting / General Management','Entrepreneurship / Family Business','Dual specialization / Other']};
+Q.A6={id:'A6',type:'single',deps:['A2'],
+ text:function(a){return 'What is your '+timeWord(a,'current','expected','current or expected')+' monthly take-home income?';},
+ help:function(a){return isStudent(a)?'If you do not have a placement offer, select "Not earning currently / no offer yet".':'';},
+ opts:['Not earning currently / no offer yet','Below Rs 30,000','Rs 30,000-49,999','Rs 50,000-74,999','Rs 75,000-99,999','Rs 1,00,000-1,49,999','Rs 1,50,000 or above','Prefer not to disclose']};
+Q.A7={id:'A7',type:'scale',text:'How financially independent are you at present?',help:'Select one number from 1 to 7.',ends:['Fully dependent on family','Fully independent'],rows:['Current level of financial independence']};
+
+var OB_NOW=['Education loan','Regular financial support to parents/family','Home-loan EMI or household EMI contribution','Vehicle or personal loan','Credit-card / BNPL / no-cost EMI instalments','Regular family healthcare costs','Other'];
+Q.B1={id:'B1',type:'multi',text:'Which financial obligations do you currently have?',help:'Select all that apply. Students should report only obligations that already exist.',other:'Other',excl:['None of these'],opts:OB_NOW.concat(['None of these'])};
+Q.B2={id:'B2',type:'multi',text:'Which additional obligations do you expect to take on in the next 12 months?',help:'Select all that apply. Do not repeat an obligation unless the burden is expected to increase.',other:'Other',excl:['None expected'],opts:['Education loan repayment'].concat(OB_NOW.slice(1),['None expected'])};
+Q.B3={id:'B3',type:'num',text:'Approximately what percentage of your monthly take-home income goes, or is expected to go, toward EMIs and family support combined?',help:'Enter a whole number from 0 to 100. Use expected income if you are a student. Enter 0 if none.'};
+Q.B4={id:'B4',type:'single',text:'If your income stopped today, for how many months could your emergency savings cover essential expenses?',opts:['No emergency savings','Less than 1 month','1-2 months','3-5 months','6-11 months','12 months or more','Not sure / not applicable']};
+
+Q.C1={id:'C1',type:'multi',max:3,other:'Other',deps:['A2'],
+ text:function(a){return isWorking(a)?'How did you use your first full-time salary?':(isStudent(a)?'How do you expect to use your first full-time salary?':'How did you use, or how do you expect to use, your first full-time salary?');},
+ help:'Select up to three.',
+ opts:['Gifts or financial support for family','Long-awaited personal purchase','Travel, party or celebration','Moving / rent deposit / work setup','Loan or EMI repayment','Savings / emergency fund','Investments','Other']};
+Q.C2={id:'C2',type:'alloc',deps:['A2'],
+ text:function(a){return isWorking(a)?'Approximately how was your first full-time salary allocated?':(isStudent(a)?'Approximately how will your first full-time salary be allocated?':'Approximately how was, or will be, your first full-time salary allocated?');},
+ help:'Enter whole percentages. The total must equal 100%.',
+ rows:['Family gifts / support','Personal purchase / lifestyle / experience','Moving, living and settling expenses','Loan repayment / EMI','Savings / emergency fund','Investments','Other / unallocated']};
+Q.C3={id:'C3',type:'alloc',deps:['A2'],
+ text:function(a){return isWorking(a)?'In a typical month, how is your take-home income allocated?':(isStudent(a)?'In a typical month after you start work, how do you expect your take-home income to be allocated?':'In a typical month, how is, or will be, your take-home income allocated?');},
+ help:'Enter whole percentages. The total must equal 100%.',
+ rows:['Fixed living costs (rent, food, transport, bills)','Lifestyle and experiences','Loan repayment / EMIs','Family support','Savings / emergency fund','Investments','Other / unallocated']};
+Q.C4={id:'C4',type:'scale',na:true,text:'How often does each statement describe you?',help:'Use "N/A" only where you have not yet had the opportunity to do the behaviour.',ends:['Never','Very often'],rows:[
+ 'I put money into savings or investments before discretionary spending.',
+ 'My savings transfer happens automatically near salary day.',
+ 'I invest whatever remains at the end of the month.',
+ 'I track spending against a monthly budget.',
+ 'I keep money for important goals in separate accounts, pots or SIPs.',
+ 'I use bonuses or windfalls for leisure while keeping regular income for saving.']};
+
+Q.D1={id:'D1',type:'multi',text:'Which investment or savings instruments do you currently hold?',help:'Select all that apply. A SIP is a method of investing in a fund, not a separate asset class.',excl:['None'],opts:['Savings account / cash balance','FD or RD','Bonds or debt funds','EPF / PPF / NPS','Mutual funds or index funds (including SIPs)','Direct Indian equities','International equities','Gold (physical, digital or ETF)','Real estate','Crypto-assets','PMS / AIF / other alternatives','None']};
+Q.D3={id:'D3',type:'single',text:'How long have you been investing in market-linked products?',opts:['Never invested','Less than 1 year','1-2 years','3-5 years','More than 5 years']};
+Q.D4={id:'D4',type:'num',text:'Over the next 12 months, approximately what percentage of monthly take-home income do you plan to invest regularly?',help:'Enter 0-100. Students should use expected take-home income. Savings in a bank account should not be counted as investment.'};
+Q.D5={id:'D5',type:'scale',text:'How likely are you to increase the amount you invest over the next 12 months?',help:'Select one number from 1 to 7.',ends:['Very unlikely','Very likely'],rows:['Likelihood of increasing the amount invested']};
+Q.D6={id:'D6',type:'single',text:'In the last 12 months, did you sell an investment or pause/stop a SIP to pay for a non-emergency want?',opts:['Yes - sold an investment','Yes - paused/stopped a SIP','Yes - did both','No','I have never invested']};
+Q.D6a={id:'D6a',type:'single',other:'Other',text:'What was the main reason?',deps:['D6'],show:function(a){return !!a.D6&&a.D6.indexOf('Yes')===0;},opts:['Trip / holiday','Concert / event / party','Phone / laptop / gadget','Vehicle / down payment','Wedding / family occasion','Other']};
+Q.D7={id:'D7',type:'single',text:'Suppose an investment for a goal more than five years away falls by 20%. What would you most likely do first?',opts:['Sell all immediately','Sell part of it','Hold without changes','Invest more','Seek advice before deciding','Not sure']};
+
+Q.E1={id:'E1',type:'multi',max:3,other:'Other',text:'Which goals matter most to you over the next one to five years?',help:'Select up to three.',opts:['Emergency fund','Repay loans early','Dream international trip','Car / four-wheeler','Premium bike / phone / laptop','Wedding','Home renovation','House down payment','Support family','Higher education / certification','Start a business','Other']};
+Q.E2={id:'E2',type:'pipe',from:'E1',deps:['E1'],text:'Which ONE of those goals is most important to you?'};
+Q.E3={id:'E3',type:'single',other:'Other',text:'Approximately how much will your most important goal cost?',opts:['Below Rs 1 lakh','Rs 1-4.99 lakh','Rs 5-10 lakh','Rs 10-25 lakh','Rs 25-30 lakh','Other']};
+Q.E4={id:'E4',type:'single',text:'When do you hope to achieve this goal?',opts:['Within 1 year','1-2 years','3-5 years','More than 5 years','No fixed timeline']};
+Q.E5={id:'E5',type:'single',other:'Other',text:'What is the PRIMARY way you expect to fund this goal?',opts:['Dedicated savings account','Dedicated SIP / investment pot','General savings','Sell existing investments when needed','Loan / EMI / credit','Family support','Bonus / windfall','Not planned yet','Other']};
+
+Q.F1={id:'F1',type:'scale',shuffle:true,text:'Indicate your level of agreement with the following statements.',ends:AGREE,rows:[
+ 'Financial security is more important to me than immediate lifestyle upgrades.',
+ 'Building an emergency fund is a priority for me.',
+ 'I can postpone discretionary purchases to strengthen my finances.',
+ 'Spending on experiences is an important part of enjoying my income.',
+ 'I prefer to enjoy some income now rather than saving everything for the future.',
+ 'I prioritize memorable experiences over long-term savings.',
+ 'I prefer to research investment options myself.',
+ 'I feel confident comparing investment products.',
+ 'I prefer to make my own investment decisions.',
+ 'I set clearly defined financial goals.',
+ 'I know approximately how much money I need for my important goals.',
+ 'I regularly track progress toward my financial goals.']};
+
+Q.G1={id:'G1',type:'scale',text:'Indicate your level of agreement with the following statements.',ends:AGREE,rows:[
+ 'I would accept a temporary 20% fall if an investment has stronger long-term return potential.',
+ 'I prefer a certain lower return to an uncertain higher return.',
+ 'I would continue holding a diversified investment through a market decline.']};
+Q.G2={id:'G2',type:'single',text:'If inflation is higher than the interest earned on savings, what happens to purchasing power?',opts:['It increases','It decreases','It stays the same','Do not know']};
+Q.G3={id:'G3',type:'single',text:'Which statement about diversification is generally correct?',opts:['It eliminates all investment risk','It can reduce company-specific risk','It guarantees higher returns','Do not know']};
+Q.G5={id:'G5',type:'single',text:'Which statement is generally correct?',opts:['Higher expected returns usually come with higher risk','Higher expected returns usually come with lower risk','Risk and return are unrelated','Do not know']};
+
+Q.H1={id:'H1',type:'brand',text:'When you think about companies or platforms that help people invest their money, which ONE brand comes to mind first?',help:'Type one name. Please do not look anything up.'};
+Q.H2={id:'H2',type:'brand3',optional:true,text:'Which other investment brands or platforms are you aware of?',help:'Enter up to three. Leave blank if none.'};
+var MSGS={
+ A:'Start investing early to build long-term wealth and secure your financial future.',
+ B:'Your dream trip, your first car, your next big milestone. Start planning your finances today to work toward what matters to you.',
+ C:'Build long-term wealth that can support the milestones that matter to you, without interrupting the power of compounding.'};
+var DIMS=[['attention','Gets my attention.'],['believable','Feels believable.'],['fit','Fits my financial situation.'],['motivation','Motivates me to take the next step toward investing.']];
+Q.H3={id:'H3',type:'stim',text:'Please read the three statements below. You will rate each one on the next question.'};
+Q.H3a={id:'H3a',type:'msgscale',text:'How would you rate each statement?',help:'Rate every statement on all four lines. 1 = Very low, 7 = Very high.',ends:['Very low','Very high']};
+var H4ITEMS=['Showing real holdings and portfolio composition','Explaining the reasoning behind recommendations','Showing performance in bad years as well as good years','Explaining risks, including when not to invest','Low fees and no commission bias','SEBI registration and professional credentials','Strong past returns'];
+Q.H4={id:'H4',type:'scale',text:'How important is each factor in building your trust in an investment provider?',ends:['Not important','Extremely important'],rows:H4ITEMS};
+Q.H5={id:'H5',type:'order',items:H4ITEMS,text:'Which THREE trust factors matter most to you?',help:'Choose exactly three, most important first.'};
+Q.H6={id:'H6',type:'scale',na:true,text:'How much do you trust each source enough to act on its financial guidance?',help:'Use N/A if you are not familiar with the source.',ends:['Not at all','Completely'],rows:['Parents or family','Friends, colleagues or batchmates','Books, investor letters or detailed research','Finance podcasts or long-form videos','Finfluencers','Financial news or social media posts','SEBI-registered adviser / professional manager','AI tools / robo-advisers']};
+Q.H7={id:'H7',type:'single',other:'Other',text:'Where did you first learn about the investment platform or service you use most?',opts:['Friends / family','Instagram / other social media','YouTube','LinkedIn','Podcast','Search engine','Financial news / newsletter','Campus or workplace session','Other','I do not use an investment platform']};
+Q.H8={id:'H8',type:'multi',max:3,other:'Other',text:'Which content formats would you be most likely to use for financial guidance?',help:'Select up to three.',opts:['Simple monthly portfolio note','Detailed research letter','Short video','Long-form video / webinar','Podcast','Interactive dashboard / goal planner','Campus or workplace session','One-to-one adviser conversation','Other']};
+
+Q.I1={id:'I1',type:'scale',text:'How likely would you be to use a professional investment-management service if you retained full visibility of what is held and why?',help:'Select one number from 1 to 7.',ends:['Very unlikely','Very likely'],rows:['Likelihood of using the service']};
+Q.I2={id:'I2',type:'scale',text:'Indicate your level of agreement with the following statements.',ends:AGREE,rows:['I would consider professional management if I no longer had enough time to research investments.','Transparent explanations would make me more willing to delegate investment decisions.','I would prefer to manage investments myself.']};
+Q.I3={id:'I3',type:'scale',text:'At what minimum investable amount, how likely would you be to consider professional management?',help:'Assume transparent fees, full visibility and suitability for your risk profile.',ends:['Very unlikely','Very likely'],rows:['Minimum ticket: Rs 10 lakhs','Portfolio: Rs 50 lakhs','Portfolio: Rs 1-3 Crore','Portfolio: Rs 5 Crore','Portfolio: Rs 7-10 Crore']};
+Q.I4={id:'I4',type:'single',other:'Other',text:'What is the biggest reason you might hesitate to use professional investment management?',opts:['Fees','Lack of trust','Minimum investment requirement','Prefer managing investments independently','Insufficient understanding of the service','Unclear performance expectations','Do not have enough money to invest','Other']};
+Q.I5={id:'I5',type:'multi',max:2,other:'Other',text:'Which features would be most useful to you?',help:'Select up to two.',opts:['A simple monthly note on holdings and reasoning','A goal planner that shows target, timeline and progress','A plan sized around EMIs and family commitments','A workplace/campus session in the first month of earning','Separate visible goal pots inside one portfolio','Ability to borrow against holdings instead of selling','Other']};
+Q.I6={id:'I6',type:'single',other:'Other',text:'Which ONE change would most increase your likelihood of using professional management?',opts:['Lower minimum ticket','Lower / clearer fees','Full portfolio visibility','Evidence of performance in bad markets','Personalized risk and goal fit','Easy exit / liquidity','More time saved through delegation','Independent recommendation from someone I trust','Other']};
+Q.J1={id:'J1',type:'textarea',optional:true,text:'What is the one thing financial service providers should do differently to better support young adults?',help:'Optional. Please do not share personal identifiers.'};
+
+var SCREENS=[
+ {id:'intro',title:'Financial lives of young professionals',sub:'We are conducting an academic market-research study on how students and early-career professionals manage money, plan goals and make investment decisions. It takes about 12-15 minutes. Your responses are confidential and are analysed only in aggregate. Please do not enter your name, employer, account numbers or exact balances. Participation is voluntary and you may stop at any time.',intro:true,qs:['S0']},
+ {id:'A',title:'Eligibility and profile',sub:'Background questions so we can compare groups of respondents.',qs:['A1','A2','A3','A5','A5a','A6','A7']},
+ {id:'B',title:'Financial obligations and resilience',sub:'Current burden, expected burden and emergency preparedness.',qs:['B1','B2','B3','B4']},
+ {id:'C',title:'First salary and monthly allocation',sub:'Actual versus expected use of income. Savings and investments are kept separate.',qs:['C1','C2','C3','C4']},
+ {id:'D',title:'Investment experience and behaviour',sub:'Holdings, maturity, intent, trade-offs and response to loss.',qs:['D1','D3','D4','D5','D6','D6a','D7']},
+ {id:'E',title:'Financial goals and funding',sub:'Near-to-medium-term aspirations and the plan behind your most important goal.',qs:['E1','E2','E3','E4','E5']},
+ {id:'F',title:'Financial attitudes',sub:'Choose one response for each statement.',qs:['F1']},
+ {id:'G',title:'Risk tolerance and financial knowledge',sub:'A few short questions.',qs:['G1','G2','G3','G5']},
+ {id:'H1',title:'Brands and platforms',sub:'Answer from memory. Please do not look anything up.',qs:['H1','H2']},
+ {id:'H2',title:'Communication and trust',sub:'',qs:['H3','H3a','H4','H5']},
+ {id:'H3',title:'Sources and content',sub:'',qs:['H6','H7','H8']},
+ {id:'I',title:'Professional management and product interest',sub:'Demand, entry ticket, barriers and conditions for adoption.',qs:['I1','I2','I3','I4','I5','I6']},
+ {id:'J',title:'Closing',sub:'One optional open-ended question.',qs:['J1']}
+];
+
+/* ---------- state ---------- */
+var a={}, si=0, qEls={}, t0=Date.now(), rid=uid();
+var msgOrder=shuffle(['A','B','C']);
+var f1order=shuffle(Array.apply(null,Array(12)).map(function(_,i){return i;}));
+var submitting=false;
+
+function val(x,arg){return typeof x==='function'?x(arg):x;}
+function visible(q){return !q.show||q.show(a);}
+function setA(k,v){ if(v===undefined||v===null||v==='')delete a[k]; else a[k]=v; }
+function changed(q,id){
+  var el=qEls[q.id]; if(el)el.classList.remove('bad');
+  var scr=SCREENS[si];
+  scr.qs.forEach(function(qid){var o=Q[qid];
+    if(o.deps&&o.deps.indexOf(id)>-1)rerender(o);
+    qEls[qid]&&(qEls[qid].hidden=!visible(o));});
+}
+
+/* ---------- question renderers ---------- */
+function otherInput(q,body,showNow){
+  var inp=h('input',{type:'text',class:'other',id:q.id+'_other','aria-label':'Please specify',placeholder:'Please specify',maxlength:'120'});
+  inp.value=a[q.id+'_other']||'';
+  inp.hidden=!showNow;
+  inp.addEventListener('input',function(){setA(q.id+'_other',inp.value.trim());qEls[q.id].classList.remove('bad');});
+  body.append(inp); return inp;
+}
+function bodySingle(q,body){
+  var grid=h('div',{class:'opts'}), oi=null;
+  q.opts.forEach(function(o,i){
+    var id=q.id+'_o'+i;
+    var inp=h('input',{type:'radio',name:q.id,value:o,id:id});
+    inp.checked=a[q.id]===o;
+    inp.addEventListener('change',function(){
+      setA(q.id,o); if(oi){oi.hidden=o!==q.other; if(!oi.hidden)oi.focus();}
+      changed(q,q.id);});
+    grid.append(h('label',{class:'opt',for:id},inp,h('span',{text:o===q.other?'Other (please specify)':o})));
+  });
+  body.append(grid);
+  if(q.other)oi=otherInput(q,body,a[q.id]===q.other);
+}
+function bodyMulti(q,body){
+  var grid=h('div',{class:'opts'}), oi=null, inputs=[];
+  function sel(){return a[q.id]||[];}
+  function paint(){
+    var s=sel();
+    inputs.forEach(function(inp){
+      inp.checked=s.indexOf(inp.value)>-1;
+      var lock=q.max&&s.length>=q.max&&!inp.checked;
+      inp.disabled=!!lock; inp.parentNode.classList.toggle('off',!!lock);});
+    if(oi)oi.hidden=s.indexOf(q.other)<0;
+  }
+  q.opts.forEach(function(o,i){
+    var id=q.id+'_o'+i;
+    var inp=h('input',{type:'checkbox',value:o,id:id}); inputs.push(inp);
+    inp.addEventListener('change',function(){
+      var s=sel().slice(), ex=q.excl||[];
+      if(inp.checked){ if(ex.indexOf(o)>-1)s=[o]; else{s=s.filter(function(x){return ex.indexOf(x)<0;});s.push(o);} }
+      else s=s.filter(function(x){return x!==o;});
+      setA(q.id,s.length?s:null); paint();
+      if(oi&&!oi.hidden&&inp.value===q.other&&inp.checked)oi.focus();
+      changed(q,q.id);});
+    grid.append(h('label',{class:'opt',for:id},inp,h('span',{text:o===q.other?'Other (please specify)':o})));
+  });
+  body.append(grid);
+  if(q.other)oi=otherInput(q,body,true);
+  paint();
+}
+function bodyNum(q,body){
+  var inp=h('input',{type:'number',id:q.id+'_n',min:'0',max:'100',step:'1',inputmode:'numeric','aria-label':'Percentage from 0 to 100'});
+  if(a[q.id]!==undefined)inp.value=a[q.id];
+  inp.addEventListener('input',function(){
+    var v=inp.value;
+    if(/^\d{1,3}$/.test(v)&&+v<=100)setA(q.id,+v); else delete a[q.id];
+    qEls[q.id].classList.remove('bad');});
+  body.append(h('div',{class:'numrow'},inp,h('span',{text:'%'})));
+}
+function bodyScale(q,body){
+  var order=q.rows.map(function(_,i){return i;});
+  if(q.shuffle)order=f1order;
+  var wrap=h('div');
+  if(q.ends)wrap.append(h('div',{class:'ends'},h('span',{text:'1 = '+q.ends[0]}),h('span',{text:'7 = '+q.ends[1]})));
+  order.forEach(function(ri){
+    var key=q.keyOf?q.keyOf(ri):q.id+'_'+(ri+1), row=h('div',{class:'srow',role:'radiogroup','aria-label':q.rows[ri]});
+    if(q.rows.length>1||q.rows[0].length>0)row.append(h('div',{class:'stmt',text:q.rows[ri]}));
+    var pts=h('div',{class:'pts'});
+    for(var n=1;n<=7;n++)pts.append(pt(key,n,String(n),false));
+    if(q.na)pts.append(pt(key,'N/A','N/A',true));
+    row.append(pts); wrap.append(row);
+  });
+  function pt(key,v,label,isNa){
+    var id=key+'_'+v.toString().replace('/','');
+    var inp=h('input',{type:'radio',name:key,id:id,value:v});
+    inp.checked=String(a[key])===String(v);
+    inp.addEventListener('change',function(){setA(key,v==='N/A'?'N/A':+v);changed(q,key);});
+    return h('label',{class:'pt'+(isNa?' na':''),for:id},inp,h('span',{text:label}));
+  }
+  body.append(wrap);
+}
+function bodyAlloc(q,body){
+  var tot=h('div',{class:'total'},h('span',{text:'Total'}),h('span',{id:q.id+'_tot'}));
+  function upd(){var s=0;q.rows.forEach(function(_,i){s+=+a[q.id+'_'+(i+1)]||0;});
+    tot.lastChild.textContent=s+'% of 100%'; tot.classList.toggle('bad',s!==100&&s>0);}
+  var g=h('div',{class:'alloc'});
+  q.rows.forEach(function(r,i){
+    var key=q.id+'_'+(i+1), id=key+'_n';
+    var inp=h('input',{type:'number',id:id,min:'0',max:'100',step:'1',inputmode:'numeric'});
+    if(a[key]!==undefined)inp.value=a[key];
+    inp.addEventListener('input',function(){
+      var v=inp.value; if(/^\d{1,3}$/.test(v)&&+v<=100)setA(key,+v); else if(v==='')delete a[key]; else a[key]=NaN;
+      upd(); qEls[q.id].classList.remove('bad');});
+    g.append(h('div',{class:'arow'},h('label',{for:id,text:r}),h('div',{class:'numrow'},inp,h('span',{text:'%'}))));
+  });
+  body.append(g,tot); upd();
+}
+function bodyBrand(q,body){
+  var inp=h('input',{type:'text',id:'H1_t',maxlength:'80','aria-label':'Brand name',placeholder:'Brand name'});
+  inp.value=a.H1||''; var cb=h('input',{type:'checkbox',id:'H1_none'}); cb.checked=!!a.H1_none;
+  inp.disabled=cb.checked;
+  inp.addEventListener('input',function(){setA('H1',inp.value.trim());qEls.H1.classList.remove('bad');});
+  cb.addEventListener('change',function(){
+    if(cb.checked){a.H1_none=true;delete a.H1;inp.value='';inp.disabled=true;}else{delete a.H1_none;inp.disabled=false;}
+    qEls.H1.classList.remove('bad');});
+  body.append(inp,h('label',{class:'opt',for:'H1_none',style:'margin-top:8px'},cb,h('span',{text:'Nothing comes to mind'})));
+}
+function bodyBrand3(q,body){
+  var g=h('div',{class:'brandgrid'});
+  for(var i=1;i<=3;i++)(function(i){
+    var inp=h('input',{type:'text',id:'H2_'+i,maxlength:'80','aria-label':'Brand '+i,placeholder:'Brand '+i});
+    inp.value=a['H2_'+i]||'';
+    inp.addEventListener('input',function(){setA('H2_'+i,inp.value.trim());});
+    g.append(inp);})(i);
+  body.append(g);
+}
+function bodyOrder(q,body){
+  var g=h('div',{class:'three'});
+  [1,2,3].forEach(function(n){
+    var sel=h('select',{id:'H5_'+n,'aria-label':'Choice '+n});
+    sel.append(h('option',{value:'',text:'Select...'}));
+    q.items.forEach(function(it){sel.append(h('option',{value:it,text:it}));});
+    sel.value=a['H5_'+n]||'';
+    sel.addEventListener('change',function(){setA('H5_'+n,sel.value);qEls.H5.classList.remove('bad');});
+    g.append(h('label',{for:'H5_'+n},h('span',{text:n+'.'}),sel));});
+  body.append(g);
+}
+function bodyPipe(q,body){
+  var picks=(a[q.from]||[]).map(function(o){return o===Q.E1.other?('Other: '+(a.E1_other||'other goal')):o;});
+  var raw=a[q.from]||[];
+  if(!raw.length){body.append(h('p',{class:'note',text:'Select your goals in the previous question first.'}));delete a.E2;return;}
+  if(a.E2&&raw.indexOf(a.E2)<0)delete a.E2;
+  if(raw.length===1)a.E2=raw[0];
+  var grid=h('div',{class:'opts'});
+  raw.forEach(function(o,i){
+    var id='E2_o'+i, inp=h('input',{type:'radio',name:'E2',value:o,id:id});
+    inp.checked=a.E2===o;
+    inp.addEventListener('change',function(){setA('E2',o);changed(q,'E2');});
+    grid.append(h('label',{class:'opt',for:id},inp,h('span',{text:picks[i]})));});
+  body.append(grid);
+}
+function bodyStim(q,body){
+  msgOrder.forEach(function(m,i){body.append(h('div',{class:'msgq'},h('b',{text:'Statement '+(i+1)}),h('div',{text:MSGS[m]})));});
+}
+function bodyText(q,body){
+  var t=h('textarea',{id:q.id+'_t',rows:'5',maxlength:'1000','aria-label':'Your answer'});
+  t.value=a[q.id]||''; t.addEventListener('input',function(){setA(q.id,t.value.trim());});
+  body.append(t);
+}
+function bodyMsgScale(q,body){
+  msgOrder.forEach(function(m,i){
+    body.append(h('div',{class:'msgq'},h('b',{text:'Statement '+(i+1)}),h('div',{text:MSGS[m]})));
+    var sub={id:q.id,type:'scale',ends:q.ends,rows:DIMS.map(function(d){return d[1];}),keyOf:function(ri){return 'H3a_'+m+'_'+DIMS[ri][0];}};
+    var box=h('div'); bodyScale(sub,box); body.append(box);
+  });
+}
+var BODIES={msgscale:bodyMsgScale,single:bodySingle,multi:bodyMulti,num:bodyNum,scale:bodyScale,alloc:bodyAlloc,brand:bodyBrand,brand3:bodyBrand3,order:bodyOrder,pipe:bodyPipe,stim:bodyStim,textarea:bodyText};
+
+function buildQ(q){
+  var wrap=qEls[q.id]||h('div',{class:'q',id:'q-'+q.id});
+  wrap.innerHTML='';
+  var t=val(q.text,a), hp=val(q.help,a);
+  wrap.append(h('div',{class:'qh'},h('span',{class:'qid',text:q.id}),h('span',{text:t+(q.optional?' (optional)':'')})));
+  if(hp)wrap.append(h('p',{class:'help',text:hp}));
+  var body=h('div',{class:'qbody'}); BODIES[q.type](q,body); wrap.append(body);
+  wrap.append(h('div',{class:'err',role:'alert'}));
+  wrap.hidden=!visible(q);
+  qEls[q.id]=wrap; return wrap;
+}
+function rerender(q){buildQ(q);}
+
+/* ---------- screens ---------- */
+function paintProgress(){
+  var n=SCREENS.length-1, p=Math.round(si/n*100);
+  document.getElementById('progfill').style.width=p+'%';
+  document.getElementById('progbar').setAttribute('aria-valuenow',p);
+  document.getElementById('progtxt').textContent=si===0?'Before you begin':'Section '+si+' of '+n;
+}
+function showScreen(i){
+  si=i; qEls={};
+  var s=SCREENS[i], card=document.getElementById('card'); card.innerHTML='';
+  var firstH=s.intro?h('h1',{text:s.title}):h('h2',{text:s.title});
+  card.append(firstH);
+  if(s.sub)card.append(h('p',{class:'sub',text:s.sub}));
+  if(s.id==='H2'||s.id==='H3')card.append(h('div',{style:'height:12px'}));
+  s.qs.forEach(function(id){card.append(buildQ(Q[id]));});
+  var back=h('button',{type:'button',class:'btn-s',text:'Back',onclick:function(){showScreen(si-1);window.scrollTo(0,0);}});
+  if(i===0||s.intro)back.style.visibility='hidden';
+  var nextLabel=i===SCREENS.length-1?'Submit':(s.intro?'Start the survey':'Next');
+  var next=h('button',{type:'button',class:'btn-p',id:'nextBtn',text:nextLabel,onclick:onNext});
+  card.append(h('div',{class:'nav'},back,next));
+  paintProgress(); document.title='Financial lives of young professionals';
+  if(s.intro&&lsGet('qnt_done'))card.insertBefore(h('p',{class:'note',text:'A response has already been submitted from this browser. If you are not the same person, you can continue.'}),card.children[2]);
+}
+
+/* ---------- validation ---------- */
+function fail(q,msg){var el=qEls[q.id];el.classList.add('bad');el.querySelector('.err').textContent=msg;return el;}
+function validate(){
+  var first=null; var s=SCREENS[si];
+  s.qs.forEach(function(id){
+    var q=Q[id]; if(!visible(q)||q.optional||q.type==='stim')return;
+    var el=null, i, miss;
+    switch(q.type){
+      case 'single': if(!a[id])el=fail(q,'Please choose one answer.'); else if(q.other&&a[id]===q.other&&!a[id+'_other'])el=fail(q,'Please specify your answer.'); break;
+      case 'multi': var m=a[id]||[]; if(!m.length)el=fail(q,'Please select at least one answer.'); else if(q.other&&m.indexOf(q.other)>-1&&!a[id+'_other'])el=fail(q,'Please specify your answer.'); break;
+      case 'num': if(a[id]===undefined)el=fail(q,'Enter a whole number from 0 to 100.'); break;
+      case 'scale': miss=0; q.rows.forEach(function(_,j){if(a[id+'_'+(j+1)]===undefined)miss++;}); if(miss)el=fail(q,miss===1?'One statement is missing a rating.':miss+' statements are missing a rating.'); break;
+      case 'msgscale': miss=0; ['A','B','C'].forEach(function(m){DIMS.forEach(function(d){if(a['H3a_'+m+'_'+d[0]]===undefined)miss++;});}); if(miss)el=fail(q,miss===1?'One rating is missing.':miss+' ratings are missing. Please rate every statement on all four lines.'); break;
+      case 'alloc': var sum=0,bad=false; q.rows.forEach(function(_,j){var v=a[id+'_'+(j+1)]; if(v!==undefined&&(isNaN(v)||v<0||v>100))bad=true; sum+=(v||0);});
+        if(bad)el=fail(q,'Use whole numbers from 0 to 100.'); else if(sum!==100)el=fail(q,'The total is '+sum+'%. It must equal 100%.');
+        else q.rows.forEach(function(_,j){if(a[id+'_'+(j+1)]===undefined)a[id+'_'+(j+1)]=0;}); break;
+      case 'brand': if(!a.H1&&!a.H1_none)el=fail(q,'Type a brand name, or tick "Nothing comes to mind".'); break;
+      case 'order': var c=[a.H5_1,a.H5_2,a.H5_3]; if(c.some(function(x){return !x;}))el=fail(q,'Choose three factors.'); else if(new Set(c).size<3)el=fail(q,'Each choice must be a different factor.'); break;
+      case 'pipe': if(!a.E2)el=fail(q,'Please choose one goal.'); break;
+    }
+    if(el&&!first)first=el;
+  });
+  return first;
+}
+
+/* ---------- navigation, termination, submit ---------- */
+function onNext(){
+  var s=SCREENS[si];
+  for(var k=0;k<s.qs.length;k++){var q=Q[s.qs[k]]; if(q.term&&q.term[a[q.id]]){return terminate(q.term[a[q.id]],q);}}
+  var bad=validate();
+  if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if(si===SCREENS.length-1)return submit();
+  showScreen(si+1); window.scrollTo(0,0);
+}
+function terminate(status,q){
+  var card=document.getElementById('card'); card.innerHTML='';
+  var consent=status==='screenout_consent';
+  card.append(h('div',{class:'end'},h('h2',{text:'Thank you for your time'}),
+    h('p',{class:'note',text:consent?'You chose not to take part, so nothing has been recorded.':'This study is open to students and early-career professionals aged 18 to 29, so we cannot include you this time. Your answer has been recorded without any personal details.'})));
+  document.getElementById('progtxt').textContent='';
+  if(!consent)save({rid:rid,status:status,submittedAt:new Date().toISOString(),answers:{A1:a.A1}}).catch(function(){});
+}
+function withTimeout(p,ms){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},ms);})]);}
+var sb=null;
+function client(){
+  if(sb)return sb;
+  var c=window.SURVEY_CONFIG;
+  if(!c||!c.supabaseUrl||!c.supabaseAnonKey||!window.supabase)throw new Error('unavailable');
+  sb=window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey);
+  return sb;
+}
+async function save(payload){
+  var row={rid:payload.rid,status:payload.status,submitted_at:payload.submittedAt,duration_sec:payload.durationSec==null?null:payload.durationSec,answers:payload.answers};
+  var res=await withTimeout(client().from('responses').insert(row),20000);
+  /* 23505 = this rid was already stored by an earlier attempt that timed out */
+  if(res.error&&res.error.code!=='23505')throw new Error(res.error.message||'save failed');
+}
+async function submit(){
+  if(submitting)return; submitting=true;
+  var btn=document.getElementById('nextBtn'); btn.disabled=true; btn.textContent='Submitting...';
+  Object.keys(Q).forEach(function(id){var q=Q[id]; if(!visible(q)||(q.type==='pipe'&&false)){
+    Object.keys(a).forEach(function(k){if(k===id||k.indexOf(id+'_')===0)delete a[k];});}});
+  Object.keys(a).forEach(function(k){if(typeof a[k]==='number'&&isNaN(a[k]))delete a[k];});
+  a.F1_order=f1order.map(function(i){return i+1;}).join(',');
+  a.H3_order=msgOrder.join(',');
+  var payload={rid:rid,status:'complete',submittedAt:new Date().toISOString(),durationSec:Math.round((Date.now()-t0)/1000),answers:a};
+  try{
+    await save(payload); lsSet('qnt_done','1');
+    var card=document.getElementById('card'); card.innerHTML='';
+    card.append(h('div',{class:'end'},h('h2',{text:'Thank you'}),h('p',{class:'note',text:'Your response has been recorded. The study team will analyse results only in aggregate.'})));
+    document.getElementById('progfill').style.width='100%'; document.getElementById('progtxt').textContent='Complete'; window.scrollTo(0,0);
+  }catch(e){
+    submitting=false; btn.disabled=false; btn.textContent='Submit';
+    var msg='Your answers could not be saved. Check your connection and press Submit again. Your answers are still on this page.';
+    var old=document.getElementById('submitErr'); if(old)old.remove();
+    var card=document.getElementById('card');
+    var cp=h('button',{type:'button',class:'btn-s',style:'margin-left:10px;padding:6px 12px',text:'Copy my answers',onclick:function(ev){
+      var t=JSON.stringify(payload);
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ev.target.textContent='Copied';},function(){ev.target.textContent='Copy failed';});}});
+    card.insertBefore(h('div',{class:'banner',id:'submitErr',role:'alert'},h('span',{text:msg}),cp),card.querySelector('.nav'));
+  }
+}
+
+/* ---------- admin results ---------- */
+function colsFor(){
+  var cols=[];
+  SCREENS.forEach(function(s){s.qs.forEach(function(id){var q=Q[id];
+    if(q.type==='stim')return;
+    if(q.type==='msgscale'){['A','B','C'].forEach(function(m){DIMS.forEach(function(d){cols.push('H3a_'+m+'_'+d[0]);});});}
+    else if(q.type==='scale'||q.type==='alloc')q.rows.forEach(function(_,i){cols.push(id+'_'+(i+1));});
+    else if(q.type==='brand'){cols.push('H1','H1_none');}
+    else if(q.type==='brand3'){cols.push('H2_1','H2_2','H2_3');}
+    else if(q.type==='order'){cols.push('H5_1','H5_2','H5_3');}
+    else{cols.push(id); if(q.other)cols.push(id+'_other');}
+  });});
+  cols.push('F1_order','H3_order'); return cols;
+}
+function csvCell(v){if(v===undefined||v===null)return '';if(Array.isArray(v))v=v.join(' | ');v=String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function toCsv(rows){
+  var cols=colsFor(), head=['response_id','submitted_at','status','duration_sec'].concat(cols);
+  var lines=[head.join(',')];
+  rows.forEach(function(r){var an=r.answers||{};
+    lines.push([r.rid,r.submittedAt,r.status,r.durationSec].concat(cols.map(function(c){return an[c];})).map(csvCell).join(','));});
+  return '﻿'+lines.join('\r\n');
+}
+function toRow(r){return {rid:r.rid,status:r.status,submittedAt:r.submitted_at,durationSec:r.duration_sec,answers:r.answers};}
+function adminLogin(msg){
+  var card=document.getElementById('card'); card.innerHTML='';
+  document.getElementById('progtxt').textContent='Admin sign-in';
+  var email=h('input',{type:'email',id:'adm_email',autocomplete:'username','aria-label':'Email',placeholder:'Email'});
+  var pw=h('input',{type:'password',id:'adm_pw',autocomplete:'current-password','aria-label':'Password',placeholder:'Password',style:'margin-top:8px'});
+  var err=h('p',{class:'note',id:'admErr',role:'alert',text:msg||''});
+  var go=h('button',{type:'button',class:'btn-p',text:'Sign in',onclick:async function(){
+    go.disabled=true; err.textContent='';
+    var r=await client().auth.signInWithPassword({email:email.value.trim(),password:pw.value});
+    go.disabled=false;
+    if(r.error){err.textContent=r.error.message;return;}
+    openAdmin();}});
+  pw.addEventListener('keydown',function(e){if(e.key==='Enter')go.click();});
+  card.append(h('h2',{text:'Results'}),h('p',{class:'sub',text:'Sign in with the admin account to view responses.'}),email,pw,h('div',{class:'btnrow'},go,
+    h('button',{type:'button',class:'btn-s',text:'Back to survey',onclick:function(){location.hash='';showScreen(0);}})),err);
+}
+async function fetchAll(){
+  var rows=[], from=0, step=1000;
+  for(;;){
+    var r=await client().from('responses').select('*').order('submitted_at',{ascending:true}).range(from,from+step-1);
+    if(r.error)throw new Error(r.error.message);
+    rows=rows.concat(r.data); if(r.data.length<step)break; from+=step;
+  }
+  return rows.map(toRow);
+}
+async function openAdmin(){
+  var card=document.getElementById('card'); card.innerHTML='';
+  try{
+    var sess=await client().auth.getSession();
+    if(!sess.data.session)return adminLogin();
+  }catch(e){return adminLogin('Backend is not configured.');}
+  document.getElementById('progtxt').textContent='Admin view';
+  card.append(h('h2',{text:'Results'}),h('p',{class:'sub',id:'admMsg',text:'Loading responses...'}));
+  try{
+    var rows=await fetchAll();
+    var done=rows.filter(function(r){return r.status==='complete';});
+    var avg=done.length?Math.round(done.reduce(function(s,r){return s+(r.durationSec||0);},0)/done.length/60*10)/10:0;
+    card.innerHTML='';
+    card.append(h('h2',{text:'Results'}),
+      h('div',{class:'stats'},stat(done.length,'completed'),stat(rows.length-done.length,'screened out'),stat(avg+' min','average time')),
+      h('div',{class:'btnrow'},
+        h('button',{type:'button',class:'btn-p',text:'Download CSV',onclick:function(){dl(rows);}}),
+        h('button',{type:'button',class:'btn-s',text:'Copy CSV',onclick:function(e){copy(rows,e.target);}}),
+        h('button',{type:'button',class:'btn-s',text:'Refresh',onclick:openAdmin}),
+        h('button',{type:'button',class:'btn-s',text:'Sign out',onclick:async function(){await client().auth.signOut();adminLogin();}}),
+        h('button',{type:'button',class:'btn-s',text:'Back to survey',onclick:function(){location.hash='';showScreen(0);}})),
+      h('p',{class:'note',id:'admNote',text:'Scale answers are raw 1-7 values. Reverse-coded items (C4 item 3, G1 item 2, I2 item 3) are not recoded in the export.'}));
+  }catch(e){
+    var m=document.getElementById('admMsg');
+    m.textContent='Could not load responses: '+(e&&e.message||'error');
+    m.after(h('div',{class:'btnrow'},h('button',{type:'button',class:'btn-s',text:'Sign in again',onclick:async function(){await client().auth.signOut();adminLogin();}})));
+  }
+}
+function stat(v,l){return h('div',{class:'stat'},h('b',{text:String(v)}),h('small',{text:l}));}
+function dl(rows){
+  var blob=new Blob([toCsv(rows)],{type:'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a2=h('a',{href:url,download:'survey_responses_'+new Date().toISOString().slice(0,10)+'.csv'});
+  document.body.append(a2); a2.click(); a2.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+}
+async function copy(rows,btn){
+  try{await navigator.clipboard.writeText(toCsv(rows));btn.textContent='Copied';}catch(e){btn.textContent='Copy failed';}
+}
+function initAdmin(){
+  function route(){if(location.hash==='#admin')openAdmin();}
+  window.addEventListener('hashchange',route); route();
+}
+
+showScreen(0);
+initAdmin();
+})();
+</script>
+</body>
+</html>
