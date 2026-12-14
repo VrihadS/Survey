@@ -157,6 +157,7 @@ Q.A6={id:'A6',type:'single',deps:['A2'],
  help:function(a){return isStudent(a)?'If you do not have a placement offer, select "Not earning currently / no offer yet".':'';},
  opts:['Not earning currently / no offer yet','Below Rs 30,000','Rs 30,000-49,999','Rs 50,000-74,999','Rs 75,000-99,999','Rs 1,00,000-1,49,999','Rs 1,50,000 or above','Prefer not to disclose']};
 Q.A7={id:'A7',type:'scale',text:'How financially independent are you at present?',help:'Select one number from 1 to 7.',ends:['Fully dependent on family','Fully independent'],rows:['Current level of financial independence']};
+Q.A8={id:'A8',type:'single',text:'What is your current CTC range?',opts:['Below 20 LPA','20-35 LPA','35-50 LPA','50-75 LPA','Above 75 LPA']};
 
 var OB_NOW=['Education loan','Regular financial support to parents/family','Home-loan EMI or household EMI contribution','Vehicle or personal loan','Credit-card / BNPL / no-cost EMI instalments','Regular family healthcare costs','Other'];
 Q.B1={id:'B1',type:'multi',text:'Which financial obligations do you currently have?',help:'Select all that apply. Students should report only obligations that already exist.',other:'Other',excl:['None of these'],opts:OB_NOW.concat(['None of these'])};
@@ -246,7 +247,7 @@ Q.J1={id:'J1',type:'textarea',optional:true,text:'What is the one thing financia
 
 var SCREENS=[
  {id:'intro',title:'Financial lives of young professionals',sub:'We are conducting an academic market-research study on how students and early-career professionals manage money, plan goals and make investment decisions. It takes about 12-15 minutes. Your responses are confidential and are analysed only in aggregate. Please do not enter your name, employer, account numbers or exact balances. Participation is voluntary and you may stop at any time.',intro:true,qs:['S0']},
- {id:'A',title:'Eligibility and profile',sub:'Background questions so we can compare groups of respondents.',qs:['A1','A2','A3','A5','A5a','A6','A7']},
+ {id:'A',title:'Eligibility and profile',sub:'Background questions so we can compare groups of respondents.',qs:['A1','A2','A3','A5','A5a','A6','A7','A8']},
  {id:'B',title:'Financial obligations and resilience',sub:'Current burden, expected burden and emergency preparedness.',qs:['B1','B2','B3','B4']},
  {id:'C',title:'First salary and monthly allocation',sub:'Actual versus expected use of income. Savings and investments are kept separate.',qs:['C1','C2','C3','C4']},
  {id:'D',title:'Investment experience and behaviour',sub:'Holdings, maturity, intent, trade-offs and response to loss.',qs:['D1','D3','D4','D5','D6','D6a','D7']},
